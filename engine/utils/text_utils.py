@@ -15,6 +15,28 @@ import re
 
 # Localized chapter names for post-processing
 CHAPTER_TRANSLATIONS = {
+    'ar': {
+        'Introduction': 'المقدمة',
+        'Literature Review': 'مراجعة الأدبيات',
+        'Methodology': 'المنهجية',
+        'Results': 'النتائج',
+        'Results and Analysis': 'النتائج والتحليل',
+        'Analysis': 'التحليل',
+        'Discussion': 'المناقشة',
+        'Conclusion': 'الخاتمة',
+        'Conclusions': 'الخاتمة',
+        'References': 'المراجع',
+        'Bibliography': 'قائمة المراجع',
+        'Appendix': 'الملحق',
+        'Appendices': 'الملاحق',
+        'Abstract': 'الملخص',
+        'Summary': 'الملخص التنفيذي',
+        'Table of Contents': 'فهرس المحتويات',
+        'List of Figures': 'قائمة الأشكال',
+        'List of Tables': 'قائمة الجداول',
+        'Acknowledgments': 'شكر وتقدير',
+        'Acknowledgements': 'شكر وتقدير',
+    },
     'de': {
         'Introduction': 'Einleitung',
         'Literature Review': 'Literaturübersicht',
@@ -209,6 +231,11 @@ def strip_meta_text(text: str) -> str:
         r'^[\*\s]*Section:\s*[^\n]+\s*Nombre\s*de\s*mots:\s*[\d\.,]+\s*mots?\s*(?:Statut:\s*[^\n]+)?[\*\s]*$',
         r'^[\*\s]*Nombre\s*de\s*mots:\s*[\d\.,]+\s*mots?[\*\s]*$',
         r'^[\*\s]*Statut:\s*Brouillon\s*v?\d*[\*\s]*$',
+
+        # Arabic meta text patterns
+        r'^[\*\s]*القسم:\s*[^\n]+\s*عدد\s*الكلمات:\s*[\d\.,٠-٩]+\s*(?:كلمة|كلمات)?\s*(?:الحالة:\s*[^\n]+)?[\*\s]*$',
+        r'^[\*\s]*عدد\s*الكلمات:\s*[\d\.,٠-٩]+\s*(?:كلمة|كلمات)?[\*\s]*$',
+        r'^[\*\s]*الحالة:\s*مسودة\s*v?\d*[\*\s]*$',
 
         # Generic patterns that catch remaining meta text
         r'^\*{2}(?:Section|Abschnitt|Sección):\*{2}\s*[^\n]+$',

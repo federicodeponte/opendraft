@@ -95,7 +95,7 @@ def _clean_title(raw: str) -> str:
     title = re.sub(r"^\*{1,3}(.*?)\*{1,3}$", r"\1", title, flags=re.DOTALL)
 
     # Remove surrounding quotes (straight or curly)
-    title = re.sub(r'^["\u201c\u2018](.*)["\u201d\u2019]$', r"\1", title)
+    title = re.sub(r'^["\u201c\u2018\u00ab](.*)["\u201d\u2019\u00bb]$', r"\1", title)
 
     # Strip common preamble prefixes (case-insensitive)
     preamble_patterns = [
@@ -104,9 +104,11 @@ def _clean_title(raw: str) -> str:
         r"^(?:suggested\s+title\s*[:\-–—]\s*)",
         r"^(?:generated\s+title\s*[:\-–—]\s*)",
         r"^(?:paper\s+title\s*[:\-–—]\s*)",
+        r"^(?:(?:العنوان|عنوان\s+البحث|العنوان\s+المقترح)\s*[:\-–—]\s*)",
     ]
     for pattern in preamble_patterns:
         title = re.sub(pattern, "", title, flags=re.IGNORECASE)
+    title = re.sub(r'^["\u201c\u2018\u00ab](.*)["\u201d\u2019\u00bb]$', r"\1", title.strip())
 
     # If multiple lines, take only the first non-empty line
     lines = [line.strip() for line in title.split("\n") if line.strip()]
