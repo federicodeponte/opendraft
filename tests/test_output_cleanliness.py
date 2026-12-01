@@ -442,3 +442,17 @@ class TestCleanAgentOutputCombined:
         """None-ish inputs shouldn't crash."""
         assert clean_agent_output("") == ""
         assert clean_agent_output("   ") == "   "
+
+
+def test_arabic_chapter_localization_and_title_cleaning():
+    from engine.utils.text_utils import localize_chapter_headings, strip_meta_text
+    from engine.utils.titlemaker import _clean_title
+    md = "# 1. Introduction\n\n## 2.1 Literature Review\n\n# References"
+    out = localize_chapter_headings(md, "ar")
+    assert "# 1. المقدمة" in out
+    assert "## 2.1 مراجعة الأدبيات" in out
+    assert "# المراجع" in out
+    cleaned_meta = strip_meta_text("**القسم:** المقدمة عدد الكلمات: ٤٥٠ كلمة الحالة: مسودة\n\nالنص البحثي الأساسي.")
+    assert "عدد الكلمات" not in cleaned_meta
+    assert "النص البحثي الأساسي." in cleaned_meta
+    assert _clean_title("العنوان المقترح: «الذكاء الاصطناعي في التصوير الطبي»") == "الذكاء الاصطناعي في التصوير الطبي"
